@@ -14,7 +14,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@<CHECKOUT_SHA> # v4
+        uses: actions/checkout@v4
 
       - name: Validate files before packaging
         run: |
@@ -52,7 +52,7 @@ jobs:
           echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@<RELEASE_SHA> # v2
+        uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           body: |
@@ -63,7 +63,8 @@ jobs:
 
             ### Verification (SHA256)
             ```text
-            ${{ steps.pkg.outputs.sha256 }}  ${{ steps.pkg.outputs.archive }}
+            ${{ steps.pkg.outputs.sha256 }}${{ steps.pkg.outputs.archive }}
             ```
           files: |
-            ${{ steps.pkg.outputs.archive }}${{ steps.pkg.outputs.archive }}.sha256
+            ${{ steps.pkg.outputs.archive }}
+            ${{ steps.pkg.outputs.archive }}.sha256
