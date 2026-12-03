@@ -15,10 +15,9 @@
 [![Status](https://img.shields.io/badge/Status-Active-22C55E?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-A855F7?style=flat-square)](LICENSE)
 [![Website](https://img.shields.io/badge/Website-winoma.app-A855F7?style=flat-square&logo=googlechrome&logoColor=white)](https://winoma.app)
-[![Instagram](https://img.shields.io/badge/Instagram-%40winoma.app-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/winoma.app)
-[![Main Channel](https://img.shields.io/badge/Telegram-Main%20Channel-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/winoma_app)
+[![Instagram](https://img.shields.io/badge/Instagram-%40winoma.az-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/winoma.az)
+[![Main Channel](https://img.shields.io/badge/Telegram-Main%20Channel-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/win_oma)
 [![Results](https://img.shields.io/badge/Telegram-Results-22C55E?style=flat-square&logo=telegram&logoColor=white)](https://t.me/winoma_results)
-
 
 **[About](#ℹ️about) · [WinOma Scan](#winoma-scan) · [Tools](#️toolkit) · [FAQ](#faq) · [Contact](#contact-us)**
 
@@ -85,20 +84,23 @@ Advanced-risk tweaks are never applied in Full. Windows security features that c
 
 ## 🔍WinOma Scan
 
-**WinOma Scan** is a free, **read-only** check of your PC's latency and performance setup. In under a minute it runs 24 checks across power, gaming, background load and hardware, then gives you a **0–100 performance score**. It changes nothing on your PC and sends nothing anywhere.
+**WinOma Scan** is a free, **read-only** check of your PC's latency and performance setup. In under a minute it runs 25 checks across power, gaming, background load and hardware, then gives you two **0–100 scores** (**PC Health** and **Tuning**). It changes nothing on your PC and sends nothing anywhere.
 
 <picture>
   <source media="(max-width: 600px) and (hover: none) and (pointer: coarse)" srcset="assets/scan-demo-mobile.svg">
   <img src="assets/scan-demo.svg" alt="WinOma Scan running a read-only audit" width="100%">
 </picture>
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\WinOma_Scan.ps1
-```
+**How to run:**
+1. Download the latest `WinOma_Scan_v*.zip` from [**Releases**](../../releases).
+2. Right-click the ZIP file and select **Extract All...**
+3. Double-click **`run.bat`** and send your `WS-...` scan code to [@omarizzww](https://t.me/omarizzww).
+
+See **[docs/HOW-TO-RUN.md](docs/HOW-TO-RUN.md)** for full instructions and SHA256 verification, or **[docs/SCAN-CODE.md](docs/SCAN-CODE.md)** for the scan code specification.
 
 **What you get:**
 - A score for each area and how many optimization opportunities were found.
-- An estimate of your score after a WinOma tune-up, counting only what can be fixed remotely.
+- Separate **PC Health** (real bottlenecks) and **Tuning** (Windows defaults) scores, plus an estimate after a WinOma tune-up.
 - A personal **scan code** (copied to your clipboard). Send it to [@omarizzww](https://t.me/omarizzww) and we'll reply with your full report.
 
 ---
@@ -107,7 +109,7 @@ powershell -ExecutionPolicy Bypass -File .\WinOma_Scan.ps1
 
 **Available in this repository**
 
-- 🟢 **WinOma Scan** (Safe, read-only): system latency and health audit with a 0–100 score.
+- 🟢 **WinOma Scan** (Safe, read-only): system latency and health audit with dual 0–100 scores (PC Health & Tuning).
 
 **Used during our remote tune-ups** (not published)
 
@@ -116,19 +118,12 @@ powershell -ExecutionPolicy Bypass -File .\WinOma_Scan.ps1
 - 🔴 **WinOma Device Tweaker** (Advanced): device-level tuning, including USB device and root hub power management.
 - 🔴 **WinOma Input Lag and Latency Tweaker** (Advanced): reduces input lag and system latency for smoother, more consistent frame times in games.
 
+---
+
 ## 📫Contact Us
 
-<div align="center">
-
-[![WEBSITE](https://img.shields.io/badge/-WINOMA.APP-8A2BE2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://winoma.app)
-[![INSTAGRAM](https://img.shields.io/badge/-WINOMA.AZ-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/winoma.az)
-[![MAIN CHANNEL](https://img.shields.io/badge/-MAIN%20CHANNEL-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/win_oma)
-[![RESULTS](https://img.shields.io/badge/-RESULTS-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/winoma_results)
-
-</div>
-
-- E-Mail: wiinooma@gmail.com
-- Telegram: [@omarizzww](https://t.me/omarizzww)
+- **Email:** [wiinooma@gmail.com](mailto:wiinooma@gmail.com)
+- **Telegram:** [@omarizzww](https://t.me/omarizzww)
 
 ---
 
@@ -142,7 +137,7 @@ Yes. It only reads settings and system information. It changes nothing, installs
 </details>
 
 <details>
-<summary><b>Why does the command use <code>-ExecutionPolicy Bypass</code>?</b></summary>
+<summary><b>Why does <code>run.bat</code> use PowerShell <code>-ExecutionPolicy Bypass</code>?</b></summary>
 
 Windows blocks downloaded PowerShell scripts by default. `-ExecutionPolicy Bypass` allows only this one run of this one script. It does not change your system's policy.
 
