@@ -1,0 +1,64 @@
+name: Release WinOma Scan
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify customer build safety
+        run: |
+          if ! grep -q '^\$AllowTechnician\s*=\s*\$false' scan/WinOma_Scan.ps1; then
+            echo "ERROR: \$AllowTechnician must be \$false before creating a release!"
+            exit 1
+          fi
+
+      - name: Package release archive and SHA256
+        id: pkg
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ARCHIVE="WinOma_Scan_${TAG}.zip"
+          mkdir -p dist
+
+          cp scan/WinOma_Scan.ps1 dist/
+          cp scan/run.bat dist/
+          cp CHANGELOG.md dist/
+          cp LICENSE dist/
+          cp docs/HOW-TO-RUN.md dist/HOW-TO-RUN.txt
+
+          cd dist
+          zip -r "../${ARCHIVE}" WinOma_Scan.ps1 run.bat HOW-TO-RUN.txt CHANGELOG.md LICENSE
+          cd ..
+
+          SHA256=$(sha256sum "${ARCHIVE}" | awk '{print $1}')
+          echo "${SHA256}  ${ARCHIVE}" > "${ARCHIVE}.sha256"
+
+          echo "archive=${ARCHIVE}" >> "$GITHUB_OUTPUT"
+          echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            ### Download & Run
+            1. Download **`${{ steps.pkg.outputs.archive }}`** below.
+            2. Right-click the ZIP file and select **Extract All...**
+            3. Double-click **`run.bat`** and send your `WS-...` scan code to [Telegram](https://t.me/omarizzww).
+
+            ### Verification (SHA256)
+            ```text
+            ${{ steps.pkg.outputs.sha256 }}${{ steps.pkg.outputs.archive }}
+            ```
+          files: |
+            ${{ steps.pkg.outputs.archive }}
+            ${{ steps.pkg.outputs.archive }}.sha256
