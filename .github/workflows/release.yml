@@ -5,20 +5,28 @@ on:
     tags:
       - 'v*'
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   build-release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@<CHECKOUT_SHA> # v4
 
-      - name: Verify customer build safety
+      - name: Validate files before packaging
         run: |
+          for f in scan/WinOma_Scan.ps1 scan/run.bat docs/HOW-TO-RUN.md CHANGELOG.md LICENSE; do
+            if [ ! -s "$f" ]; then
+              echo "ERROR: $f is missing or empty!"
+              exit 1
+            fi
+          done
+
           if ! grep -q '^\$AllowTechnician\s*=\s*\$false' scan/WinOma_Scan.ps1; then
-            echo "ERROR: \$AllowTechnician must be \$false before creating a release!"
+            echo "ERROR: \$AllowTechnician must be \$false for public releases!"
             exit 1
           fi
 
@@ -31,22 +39,20 @@ jobs:
 
           cp scan/WinOma_Scan.ps1 dist/
           cp scan/run.bat dist/
+          cp docs/HOW-TO-RUN.md dist/HOW-TO-RUN.txt
           cp CHANGELOG.md dist/
           cp LICENSE dist/
-          cp docs/HOW-TO-RUN.md dist/HOW-TO-RUN.txt
 
-          cd dist
-          zip -r "../${ARCHIVE}" WinOma_Scan.ps1 run.bat HOW-TO-RUN.txt CHANGELOG.md LICENSE
-          cd ..
+          (cd dist && zip -r "../${ARCHIVE}" WinOma_Scan.ps1 run.bat HOW-TO-RUN.txt CHANGELOG.md LICENSE)
 
           SHA256=$(sha256sum "${ARCHIVE}" | awk '{print $1}')
-          echo "${SHA256}  ${ARCHIVE}" > "${ARCHIVE}.sha256"
+          printf '%s  %s\n' "${SHA256}" "${ARCHIVE}" > "${ARCHIVE}.sha256"
 
           echo "archive=${ARCHIVE}" >> "$GITHUB_OUTPUT"
           echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@<RELEASE_SHA> # v2
         with:
           generate_release_notes: true
           body: |
@@ -57,8 +63,7 @@ jobs:
 
             ### Verification (SHA256)
             ```text
-            ${{ steps.pkg.outputs.sha256 }}${{ steps.pkg.outputs.archive }}
+            ${{ steps.pkg.outputs.sha256 }}  ${{ steps.pkg.outputs.archive }}
             ```
           files: |
-            ${{ steps.pkg.outputs.archive }}
-            ${{ steps.pkg.outputs.archive }}.sha256
+            ${{ steps.pkg.outputs.archive }}${{ steps.pkg.outputs.archive }}.sha256
