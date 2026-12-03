@@ -14,6 +14,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](docs/HOW-TO-RUN.md)
 [![Status](https://img.shields.io/badge/Status-Active-22C55E?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-A855F7?style=flat-square)](LICENSE)
+
 [![Website](https://img.shields.io/badge/Website-winoma.app-A855F7?style=flat-square&logo=googlechrome&logoColor=white)](https://winoma.app)
 [![Instagram](https://img.shields.io/badge/Instagram-%40winoma.az-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/winoma.az)
 [![Main Channel](https://img.shields.io/badge/Telegram-Main%20Channel-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/win_oma)
