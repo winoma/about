@@ -98,7 +98,7 @@ Advanced-risk tweaks are never applied in Full. Windows security features that c
 2. Right-click the ZIP file and select **Extract All...**
 3. Double-click **`run.bat`** and send your `WS-...` scan code to [@omarizzww](https://t.me/omarizzww).
 
-See **[docs/HOW-TO-RUN.md](docs/HOW-TO-RUN.md)** for full instructions and SHA256 verification, or **[docs/SCAN-CODE.md](docs/SCAN-CODE.md)** for the scan code specification.
+See **[docs/HOW-TO-RUN.md](docs/HOW-TO-RUN.md)** for full instructions and SHA256 verification.
 
 **What you get:**
 - A score for each area and how many optimization opportunities were found.
