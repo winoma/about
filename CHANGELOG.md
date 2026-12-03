@@ -35,6 +35,13 @@ The remote tune-up tools are not published here and keep their own version numbe
 - **Non-Elevated Explorer Restart (`:restart_explorer`):** Replaced the fixed 2-second timeout and elevated `start explorer.exe` fallback with an 8-second polling check. If Windows does not respawn the shell automatically, Explorer is launched via `runas /trustlevel:0x20000` to prevent running the entire desktop with administrator privileges.
 - **Action Feedback Visibility:** Added a 3-second hold and failure counter output before `cls` in `:bl_item` and `:svc_toggle` so status messages (such as Edge uninstall results or access errors) remain readable before returning to the menu.
 - **Windows 11 Widgets Cleanup (`:RemoveWidgets`):** Replaced blocked `reg add` calls with PowerShell `Set-ItemProperty` for `TaskbarDa` and removed the legacy Windows 10 `ShellFeedsTaskbarViewMode` key to eliminate false access errors on Windows 11.
+
+- ## 1.3.1-beta - 2026-12-03
+### Changed
+- Two scores: PC HEALTH (real problems) and TUNING (Windows defaults). "After tune-up" is a realistic estimate.
+- Running process count replaced by a measured background CPU load (scan code format 3).
+- Refresh rate read per monitor; discrete GPU preferred; GPU MSI only flagged when explicitly 0;
+  background apps not scored on Windows 11.
   
 ## 1.3.2-beta - 2026-12-04
 ### Fixed
@@ -50,10 +57,15 @@ The remote tune-up tools are not published here and keep their own version numbe
 - GameDvr "always recording" and Power Saver on a desktop count as Health when they FAIL.
 ### Added
 - DPC time check (Health): <=1% OK, <=3% WARN, >3% FAIL. Appended at the end, v1.3.1 codes still decode.
-
-## 1.3.1-beta - 2026-12-03
+  
+## 1.3.3-beta - 2026-12-03
+### Fixed
+- Counters showed 8 when exactly one check was open (a single hashtable was unrolled and its keys counted).
+- Scan code padding is now '1', so checks added in later versions decode as N/A instead of OK.
+- Mobile AMD and Intel Arc GPUs (RX 7600M, RX 6850M, RX Vega 56, Arc A370M) are recognised as discrete.
+- "RAM in use" and "System drive space" are tagged [you can fix] instead of [hardware/BIOS].
 ### Changed
-- Two scores: PC HEALTH (real problems) and TUNING (Windows defaults). "After tune-up" is a realistic estimate.
-- Running process count replaced by a measured background CPU load (scan code format 3).
-- Refresh rate read per monitor; discrete GPU preferred; GPU MSI only flagged when explicitly 0;
-  background apps not scored on Windows 11.
+- Top background CPU users are read from Win32_PerfRawData_PerfProc_Process, so system services
+  and antivirus show up without administrator rights.
+- DPC is judged on the busiest core (median over the samples): <=3% OK, <=8% WARN, >8% FAIL.
+- Memory channels are not judged on soldered LPDDR3/4/5 or non-DIMM/SODIMM memory.
