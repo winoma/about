@@ -13,7 +13,7 @@ WinOma Scan is a **read-only** Windows diagnostic script. It checks power settin
 
 3. **Run the scan**
    Open the extracted folder and double-click **`run.bat`**.
-   - If Windows SmartScreen shows *"Windows protected your PC"*, click **More info** → **Run anyway**.
+   - If Windows SmartScreen shows *"Windows protected your PC"*, click **More info** -> **Run anyway**.
    - Leave your mouse and keyboard idle during the 10-second background CPU measurement so the reading stays accurate.
 
 4. **Send your scan code**
@@ -26,3 +26,4 @@ You can verify that the archive matches the official checksum on the Releases pa
 
 ```powershell
 Get-FileHash .\WinOma_Scan_v*.zip -Algorithm SHA256
+```
