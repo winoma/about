@@ -11,9 +11,13 @@
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3000&pause=1000&color=8A2BE2&center=true&vCenter=true&width=650&lines=Low+System+Latency+%26+Stable+Frametimes;Benchmarked+%26+Fully+Reversible;Minimized+Input+Lag+%26+Boost+FPS" alt="Typing SVG" />
 </a>
 
-[![Supported OS](https://img.shields.io/badge/Windows-11%20%7C%2010-0078D4?style=for-the-badge&logo=windows)](#faq)
-[![Status](https://img.shields.io/badge/Status-Active%20Development-orange?style=for-the-badge&logo=github)](https://github.com/winoma/about)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](docs/HOW-TO-RUN.md)
+[![Status](https://img.shields.io/badge/Status-Active-22C55E?style=flat-square)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/License-MIT-A855F7?style=flat-square)](LICENSE)
+[![Website](https://img.shields.io/badge/Website-winoma.app-A855F7?style=flat-square&logo=googlechrome&logoColor=white)](https://winoma.app)
+[![Instagram](https://img.shields.io/badge/Instagram-%40winoma.app-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/winoma.app)
+[![Main Channel](https://img.shields.io/badge/Telegram-Main%20Channel-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/winoma_app)
+[![Results](https://img.shields.io/badge/Telegram-Results-22C55E?style=flat-square&logo=telegram&logoColor=white)](https://t.me/winoma_results)
 
 
 **[About](#ℹ️about) · [WinOma Scan](#winoma-scan) · [Tools](#️toolkit) · [FAQ](#faq) · [Contact](#contact-us)**
