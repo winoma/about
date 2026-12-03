@@ -7,18 +7,20 @@
 
 # WinOma Optimization Service
 
-<a href="https://winoma.app">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3000&pause=1000&color=8A2BE2&center=true&vCenter=true&width=650&lines=Low+System+Latency+%26+Stable+Frametimes;Benchmarked+%26+Fully+Reversible;Minimized+Input+Lag+%26+Boost+FPS" alt="Typing SVG" />
-</a>
+**Low System Latency & Stable Frametimes · Benchmarked & Reversible · Boost FPS**
 
-[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](docs/HOW-TO-RUN.md)
-[![Status](https://img.shields.io/badge/Status-Active-22C55E?style=flat-square)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/License-MIT-A855F7?style=flat-square)](LICENSE)
+<br>
 
-[![Website](https://img.shields.io/badge/Website-winoma.app-A855F7?style=flat-square&logo=googlechrome&logoColor=white)](https://winoma.app)
-[![Instagram](https://img.shields.io/badge/Instagram-%40winoma.az-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/winoma.az)
-[![Main Channel](https://img.shields.io/badge/Telegram-Main%20Channel-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/win_oma)
-[![Results](https://img.shields.io/badge/Telegram-Results-22C55E?style=flat-square&logo=telegram&logoColor=white)](https://t.me/winoma_results)
+[![Windows](https://img.shields.io/badge/WINDOWS-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](docs/HOW-TO-RUN.md)
+[![Status](https://img.shields.io/badge/STATUS-ACTIVE-22C55E?style=for-the-badge)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/LICENSE-MIT-8A2BE2?style=for-the-badge)](LICENSE)
+
+[![Website](https://img.shields.io/badge/WEBSITE-WINOMA.APP-8A2BE2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://winoma.app)
+[![Instagram](https://img.shields.io/badge/INSTAGRAM-%40WINOMA.AZ-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/winoma.az)
+[![Main Channel](https://img.shields.io/badge/TELEGRAM-MAIN%20CHANNEL-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/win_oma)
+[![Results](https://img.shields.io/badge/TELEGRAM-RESULTS-22C55E?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/winoma_results)
+
+<br>
 
 **[About](#ℹ️about) · [WinOma Scan](#winoma-scan) · [Tools](#️toolkit) · [FAQ](#faq) · [Contact](#contact-us)**
 
