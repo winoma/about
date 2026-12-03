@@ -35,3 +35,25 @@ The remote tune-up tools are not published here and keep their own version numbe
 - **Non-Elevated Explorer Restart (`:restart_explorer`):** Replaced the fixed 2-second timeout and elevated `start explorer.exe` fallback with an 8-second polling check. If Windows does not respawn the shell automatically, Explorer is launched via `runas /trustlevel:0x20000` to prevent running the entire desktop with administrator privileges.
 - **Action Feedback Visibility:** Added a 3-second hold and failure counter output before `cls` in `:bl_item` and `:svc_toggle` so status messages (such as Edge uninstall results or access errors) remain readable before returning to the menu.
 - **Windows 11 Widgets Cleanup (`:RemoveWidgets`):** Replaced blocked `reg add` calls with PowerShell `Set-ItemProperty` for `TaskbarDa` and removed the legacy Windows 10 `ShellFeedsTaskbarViewMode` key to eliminate false access errors on Windows 11.
+  
+## 1.3.2-beta - 2026-12-04
+### Fixed
+- Customer summary: the tuning line now counts only tuning items ("3 can be tuned, 5 fixable" mismatch).
+- WARN results are shown as "worth a look", only FAIL as "problems worth fixing".
+- AMD discrete GPUs with "(TM)" or 4-digit names (RX 6600, 7900 XTX) are no longer treated as integrated.
+- Refresh rate on a laptop running on battery is WARN, not FAIL (power-saving 60 Hz).
+- Laptop uptime is at most WARN (sleep keeps uptime long).
+### Changed
+- Background CPU: median of 4 x 2.5 s samples, judged by CPU share and busy cores;
+  not judged in the first 10 minutes after boot; top 3 CPU users shown by name.
+- Memory channels are read from DeviceLocator / BankLabel, also on laptops; two modules in one channel = WARN.
+- GameDvr "always recording" and Power Saver on a desktop count as Health when they FAIL.
+### Added
+- DPC time check (Health): <=1% OK, <=3% WARN, >3% FAIL. Appended at the end, v1.3.1 codes still decode.
+
+## 1.3.1-beta - 2026-12-03
+### Changed
+- Two scores: PC HEALTH (real problems) and TUNING (Windows defaults). "After tune-up" is a realistic estimate.
+- Running process count replaced by a measured background CPU load (scan code format 3).
+- Refresh rate read per monitor; discrete GPU preferred; GPU MSI only flagged when explicitly 0;
+  background apps not scored on Windows 11.
